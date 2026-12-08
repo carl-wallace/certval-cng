@@ -15,10 +15,10 @@ use certval_cms::{
     recipient_matches, wrap_with_ecdh_secret, CmsEnvironment, ContentEncryptionAlgorithm,
     ContentEncryptionOutput, ContentParameters, DecryptContent, EncryptContent, EncryptKem,
     EncryptKeyAgreement, EncryptKeyTransport, Error, GcmParameters, KdfAlgorithm, KemOutput,
-    KeyAgreeOutput, KeyAgreementAlgorithm, KeyTransportAlgorithm, KeyWrapAlgorithm,
-    RecipientCredential, RecipientCredentialSource, Result, SharedRecipientCredential,
-    SharedSigningCredential, SigningCredential, SigningCredentialLookup, SigningCredentialSource,
-    SigningKey,
+    KeyAgreeOutput, KeyAgreementAlgorithm, KeyTransportAlgorithm, KeyTransportOutput,
+    KeyWrapAlgorithm, RecipientCredential, RecipientCredentialSource, Result,
+    SharedRecipientCredential, SharedSigningCredential, SigningCredential, SigningCredentialLookup,
+    SigningCredentialSource, SigningKey,
 };
 use cms::enveloped_data::RecipientIdentifier;
 use const_oid::db::rfc5912::{ID_EC_PUBLIC_KEY, ID_RSASSA_PSS, RSA_ENCRYPTION};
@@ -565,7 +565,7 @@ impl EncryptKeyTransport for CngCrypto {
         alg: KeyTransportAlgorithm,
         spki: &SubjectPublicKeyInfoOwned,
         cek: &[u8],
-    ) -> Result<Vec<u8>> {
+    ) -> Result<KeyTransportOutput> {
         let hash = oaep_hash(alg)?;
         let blob = rsa_public_blob(spki, Padding::Pkcs1).ok_or(Error::Unrecognized)?;
         let key = import_rsa(&blob).ok_or(Error::Unrecognized)?;
@@ -620,7 +620,9 @@ impl EncryptKeyTransport for CngCrypto {
         }
         output.truncate(written as usize);
         trace!("CNG performed key transport with {alg:?}");
-        Ok(output)
+        Ok(KeyTransportOutput {
+            encrypted_key: output,
+        })
     }
 }
 

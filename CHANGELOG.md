@@ -4,6 +4,9 @@ an increase to the minimum supported Rust version is not treated as a breaking c
 
 ## [Unreleased]
 
+Requires certval-cms 0.1.0-rc.3 and certval 0.2.0-rc.5. `EncryptKeyTransport` returns certval-cms's
+`KeyTransportOutput` rather than the bare encrypted key, as certval-cms 0.1.0-rc.3 requires.
+
 `import_pkcs8` refuses a key that is not the certificate's, as the other providers do: the public
 key CNG exports for the imported key must be the certificate's. Before, a mismatched pair was
 accepted, so `cms sign` produced a SignedData whose certificate did not match its signature, and
