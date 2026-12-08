@@ -1,6 +1,6 @@
 [package]
 name = "certval-cng"
-version = "0.1.0-rc.1"
+version = "0.1.0-rc.2"
 description = """
 Windows CNG crypto provider for certval. Performs message digest calculation and certificate
 signature verification with Cryptography API: Next Generation, so certification path validation on
@@ -28,7 +28,7 @@ pqc = ["certval/pqc", "certval-cms?/pqc"]
 cms = ["dep:certval-cms", "dep:cms", "dep:pkcs8", "dep:x509-cert", "dep:zeroize"]
 
 [dependencies]
-certval = { version = "0.2.0-rc.3", default-features = false }
+certval = { version = "0.2.0-rc.5", default-features = false }
 
 const-oid = { version = "0.10.2", features = ["db"] }
 der = { version = "0.8.3", features = ["alloc", "derive", "oid"] }
@@ -37,7 +37,7 @@ spki = "0.8.0"
 log = "0.4.33"
 
 # Under the `cms` feature.
-certval-cms = { version = "0.1.0-rc.1", optional = true }
+certval-cms = { version = "0.1.0-rc.3", optional = true }
 cms = { version = "=0.3.0-rc.2", optional = true }
 pkcs8 = { version = "0.11.0", optional = true }
 x509-cert = { version = "0.3.0", default-features = false, optional = true }
@@ -50,7 +50,7 @@ windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Secur
 [dev-dependencies]
 # certval's software RSA, which the tests compare this provider's verdicts against. A dev-dependency,
 # so the application, not this crate, decides which algorithms certval's software offers.
-certval = { version = "0.2.0-rc.3", default-features = false, features = ["rsa"] }
+certval = { version = "0.2.0-rc.5", default-features = false, features = ["rsa"] }
 x509-cert = { version = "0.3.0", features = ["builder", "hazmat"] }
 p256 = { version = "0.14.0", features = ["ecdh", "ecdsa", "pkcs8"] }
 p384 = { version = "0.14.0", features = ["ecdh", "ecdsa", "pkcs8"] }

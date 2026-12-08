@@ -357,7 +357,7 @@ fn assert_signs_across(
         .unwrap_or_else(|e| panic!("{name}: signing: {e}"))
         .content_info;
     let verified = verifying
-        .verify_signed_data(&ci, None, None, SignerPolicy::All)
+        .verify_signed_data(&ci, None, None, SignerPolicy::AllMustVerify)
         .unwrap_or_else(|e| panic!("{name}: verifying: {e}"));
     assert_eq!(verified.content, MESSAGE, "{name}");
 }
